@@ -1,5 +1,6 @@
 correct_answers = ["B", "C", "D", "B", "B"]
 user_answers = []
+stack = []
 incorrect = 0
 correct = 0
 is_running = True
@@ -20,8 +21,10 @@ questions = [
 #     print("========== QUIZ MENU ==========")
 #     print("1. Start Quiz")
 #     print("2. Next Question")
-#     print("4. Change Answer")
-#     print("5. Finish Quiz")
+#     print("3. Previous Question")
+#     print("4. Skip Question")
+#     print("5. Change Answer")
+#     print("6. Finish Quiz")
 #     choice = int(input("Enter your choice: "))
 
 for display in range(len(questions)):
@@ -29,20 +32,21 @@ for display in range(len(questions)):
     print(questions[display])
 
     skip = input("Want to skip? (y/n): ")
+    stack.append(questions[display-1])
 
     if skip == "y":
-        print("For next question press enter!")
-
-    inp = input("Enter your answer: ").upper()
-
-    if correct_answers[display] == inp:
-        correct += 1
+        print("")
     else:
+      inp = input("Enter your answer: ").upper()
+
+      if correct_answers[display] == inp:
+        correct += 1
+      else:
         incorrect += 1
 
-    ch = input("Change answer? (y/n): ")
+      ch = input("Change answer? (y/n): ")
 
-    if ch == "y":
+      if ch == "y":
         inp = input("Enter your answer: ").upper()
 
         if correct_answers[display] == inp:
@@ -51,8 +55,11 @@ for display in range(len(questions)):
             incorrect += 1
             correct -= 1
 
+      previous = input("Wanna go for previous question? (y/n): ")
+      if previous == "y":
+          print(stack[-1])
 #     if choice == 2:
 #         print("Press enter")
 
-print(f"Correct currect_answersanswers: {correct}")
-print(f"Incorrect currect_answersanswers: {incorrect}")
+print(f"Correct answers: {correct}")
+print(f"Incorrect answers: {incorrect}")
