@@ -32,8 +32,11 @@ for display in range(len(questions)):
     print(questions[display])
 
     skip = input("Want to skip? (y/n): ")
-    stack.append(questions[display-1])
-
+    if display > 0:
+        stack.append(questions[display-1])
+    else :
+       print("1. What is the output of print(2 ** 3)?\nA) 6\nB) 8\nC) 9\nD) 5")
+       
     if skip == "y":
         print("")
     else:
@@ -58,8 +61,7 @@ for display in range(len(questions)):
       previous = input("Wanna go for previous question? (y/n): ")
       if previous == "y":
           print(stack[-1])
-#     if choice == 2:
-#         print("Press enter")
+
 
 print(f"Correct answers: {correct}")
 print(f"Incorrect answers: {incorrect}")
