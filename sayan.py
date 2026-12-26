@@ -47,8 +47,8 @@ def display(qls):
 
         elif ch == "3":
             if len(st) > 1:
-                st.pop()
                 i = st[-1]
+                st.pop()
             else:
                 print("No previous question!")
 
