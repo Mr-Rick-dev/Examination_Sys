@@ -11,6 +11,8 @@ user_answers = {}
 st = []
 incorrect = 0
 correct = 0
+no_ans = 0
+correct_answers = ["B", "C", "D", "B", "B"]
 is_running = True
 
 questions = [
@@ -26,7 +28,7 @@ questions = [
 ]
 
 def display(qls):
-    global st,user_answers
+    global st,user_answers , correct , incorrect, no_ans
     i = 0
     while i < len(qls):
         print("\n", qls[i])
@@ -37,37 +39,61 @@ def display(qls):
         ch = input("Enter choice: ")
 
         if ch == "1":
-            user_answers[i] = input("Enter answer: ")
+            user_answers[i] = input("Enter your answer: ").upper()
             st.append(i)
-            i += 1
 
+            if correct_answers[i] == user_answers[i]:
+                  correct += 1 
+            else:
+                  incorrect += 1
+
+            change = input("Change answer? (y/n): ")
+
+            if change == "y":
+                 user_answers[i] = input("Enter your answer: ").upper()
+                 if correct > 0  and incorrect > 0 :
+                     correct -= 1
+                     incorrect -= 1
+                 if correct_answers[i] == user_answers[i]:
+                     correct += 1 
+                 else:
+                     incorrect += 1
+                 i += 1
+            elif change == "n":
+                i += 1
+            else:
+                print("Write 'y' or 'n'")
+            
         elif ch == "2":
             st.append(i)
             i += 1
+            no_ans += 1
+            
 
         elif ch == "3":
-            if len(st) > 1:
+            if len(st) > 0:
                 i = st[-1]
                 st.pop()
             else:
                 print("No previous question!")
-
+  
     print("\nAnswers:", user_answers)
 
-def cheak():
-    correct_answers = ["B", "C", "D", "B", "B"]
-    global user_answers , correct , incorrect
-    for i in range(len(questions) ):
-        if correct_answers[i] == user_answers[i]:
-            correct += 1
-        else:
-            incorrect += 1
-    print(f"Correct user_answers: {correct}")
-    print(f"Correct user_answers: {incorrect}")
+# def cheak():
+#     correct_answers = ["B", "C", "D", "B", "B"]
+#     global user_answers , correct , incorrect
+#     for i in range(len(questions) ):
+#         if correct_answers[i] == user_answers[i]:
+#             correct += 1
+#         else:
+#             incorrect += 1
+    print(f"Correct: {correct}")
+    print(f"Incorrect: {incorrect}")
+    print(f"Not answered: {no_ans}")
 
         
 display(questions)
-cheak()
+#cheak()
 
 
 # for display in range(len(questions)):
@@ -99,7 +125,7 @@ cheak()
 #             correct -= 1
 #         else:
 #             incorrect += 1
-#             correct -= 1
+#             correct -= 1                                          
 
 #       previous = input("Wanna go for previous question? (y/n): ")
 #       if previous == "y":
