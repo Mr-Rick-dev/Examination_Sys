@@ -31,18 +31,23 @@ def display(qls):
     global st,user_answers , correct , incorrect, no_ans
     i = 0
     while i < len(qls):
+        j = i+1
+
         print("\n", qls[i])
+        print("\n"+"="*35)
         print("1. Try Answer")
         print("2. Skip Question")
         print("3. Previous Question")
+        print("="*35+"\n")
+
 
         ch = input("Enter choice: ")
 
         if ch == "1":
-            user_answers[i] = input("Enter your answer: ").upper()
+            user_answers[j] = input("Enter your answer: ").upper()
             st.append(i)
 
-            if correct_answers[i] == user_answers[i]:
+            if correct_answers[i] == user_answers[j]:
                   correct += 1 
             else:
                   incorrect += 1
@@ -54,7 +59,7 @@ def display(qls):
                  if correct > 0  and incorrect > 0 :
                      correct -= 1
                      incorrect -= 1
-                 if correct_answers[i] == user_answers[i]:
+                 if correct_answers[i] == user_answers[j]:
                      correct += 1 
                  else:
                      incorrect += 1
